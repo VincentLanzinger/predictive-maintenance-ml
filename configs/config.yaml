@@ -1,0 +1,24 @@
+# Predictive Maintenance ML — configuration
+# Edit this file to switch subsets, hyperparameters, or paths.
+
+data:
+  subset: FD001                  # FD001 | FD002 | FD003 | FD004
+  data_dir: data/CMAPSS
+
+feature_engineering:
+  rul_clip: 125                  # clip RUL labels above this value
+  rolling_windows: [5, 10, 20]   # window sizes for rolling statistics
+  low_variance_threshold: 0.01   # sensors below this std are dropped
+
+models:
+  random_forest:
+    n_estimators: 200
+    max_depth: null              # null = unlimited
+    random_state: 42
+  xgboost:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
